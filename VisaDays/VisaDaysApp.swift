@@ -1,17 +1,16 @@
-//
-//  VisaDaysApp.swift
-//  VisaDays
-//
-//  Created by Timothy Peterson on 27/03/2026.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
 struct VisaDaysApp: App {
+    init() {
+        Task { await NotificationService.requestPermission() }
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Visa.self)
     }
 }
